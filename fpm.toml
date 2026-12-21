@@ -1,0 +1,6 @@
+name = "fortran-linalg"
+version = "0.0.0"
+license = "license"
+author = "John Malarkey"
+maintainer = "waylon.malarkey@icloud.com"
+copyright = "Copyright 2026, Waylon Malarkey"
