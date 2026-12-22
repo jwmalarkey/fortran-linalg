@@ -66,9 +66,9 @@ pure subroutine complex_vector_scalar_multiply_inplace(vector, scalar)
 end subroutine complex_vector_scalar_multiply_inplace
 
 pure subroutine real_matrix_scalar_multiply(matrix, scalar, out_matrix)
-    real, dimension(:, :), intent(in) :: matrix
+    real, dimension(:,:), intent(in) :: matrix
     real, intent(in) :: scalar
-    real, intent(out), dimension(:, :) :: out_matrix
+    real, intent(out), dimension(:,:) :: out_matrix
 
     integer :: i
     integer :: j
@@ -83,7 +83,7 @@ pure subroutine real_matrix_scalar_multiply(matrix, scalar, out_matrix)
 end subroutine real_matrix_scalar_multiply
 
 pure subroutine real_matrix_scalar_multiply_inplace(matrix, scalar)
-    real, dimension(:, :), intent(inout) :: matrix
+    real, dimension(:,:), intent(inout) :: matrix
     real, intent(in) :: scalar
 
     integer :: i
@@ -97,9 +97,9 @@ pure subroutine real_matrix_scalar_multiply_inplace(matrix, scalar)
 end subroutine real_matrix_scalar_multiply_inplace
 
 pure subroutine complex_matrix_scalar_multiply(matrix, scalar, out_matrix)
-    complex, dimension(:, :), intent(in) :: matrix
+    complex, dimension(:,:), intent(in) :: matrix
     complex, intent(in) :: scalar
-    complex, intent(out), dimension(:, :) :: out_matrix
+    complex, intent(out), dimension(:,:) :: out_matrix
 
     integer :: i
     integer :: j
@@ -114,7 +114,7 @@ pure subroutine complex_matrix_scalar_multiply(matrix, scalar, out_matrix)
 end subroutine complex_matrix_scalar_multiply
 
 pure subroutine complex_matrix_scalar_multiply_inplace(matrix, scalar)
-    complex, dimension(:, :), intent(inout) :: matrix
+    complex, dimension(:,:), intent(inout) :: matrix
     complex, intent(in) :: scalar
 
     integer :: i
