@@ -38,8 +38,8 @@ pure function complex_vector_subtract(vector1, vector2) result(out_vector)
 end function complex_vector_subtract
 
 pure function real_matrix_subtract(matrix1, matrix2) result(out_matrix)
-    real, dimension(:, :), intent(in) :: matrix1
-    real, dimension(:, :), intent(in) :: matrix2
+    real, dimension(:,:), intent(in) :: matrix1
+    real, dimension(:,:), intent(in) :: matrix2
     real, dimension(size(matrix1, 1), size(matrix1, 2)) :: out_matrix
 
     integer :: i
@@ -55,8 +55,8 @@ pure function real_matrix_subtract(matrix1, matrix2) result(out_matrix)
 end function real_matrix_subtract
 
 pure function complex_matrix_subtract(matrix1, matrix2) result(out_matrix)
-    complex, dimension(:, :), intent(in) :: matrix1
-    complex, dimension(:, :), intent(in) :: matrix2
+    complex, dimension(:,:), intent(in) :: matrix1
+    complex, dimension(:,:), intent(in) :: matrix2
     complex, dimension(size(matrix1, 1), size(matrix1, 2)) :: out_matrix
 
     integer :: i
