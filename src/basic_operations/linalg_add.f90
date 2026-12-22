@@ -1,0 +1,74 @@
+module linalg_add
+    implicit none
+
+    interface add
+        module procedure real_vector_add
+        module procedure complex_vector_add
+        module procedure real_matrix_add
+        module procedure complex_matrix_add
+    end interface add
+contains
+
+pure function real_vector_add(vector1, vector2) result(out_vector)
+    real, dimension(:), intent(in) :: vector1
+    real, dimension(:), intent(in) :: vector2
+    real, dimension(size(vector1)) :: out_vector
+
+    integer :: i
+
+    if (size(vector1) /= size(vector2)) error stop "Dimension mismatch between input vectors."
+
+    do i = 1, size(vector1)
+        out_vector(i) = vector1(i) + vector2(i)
+    end do
+end function real_vector_add
+
+pure function complex_vector_add(vector1, vector2) result(out_vector)
+    complex, dimension(:), intent(in) :: vector1
+    complex, dimension(:), intent(in) :: vector2
+    complex, dimension(size(vector1)) :: out_vector
+
+    integer :: i
+
+    if (size(vector1) /= size(vector2)) error stop "Dimension mismatch between input vectors."
+
+    do i = 1, size(vector1)
+        out_vector(i) = vector1(i) + vector2(i)
+    end do
+end function complex_vector_add
+
+pure function real_matrix_add(matrix1, matrix2) result(out_matrix)
+    real, dimension(:, :), intent(in) :: matrix1
+    real, dimension(:, :), intent(in) :: matrix2
+    real, dimension(size(matrix1, 1), size(matrix1, 2)) :: out_matrix
+
+    integer :: i
+    integer :: j
+
+    if (all(shape(matrix1) /= shape(matrix2))) error stop "Dimension mismatch between input matrices."
+
+    do i = 1, size(matrix1, 1)
+        do j = 1, size(matrix1, 2)
+            out_matrix(i, j) = matrix1(i, j) + matrix2(i, j)
+        end do
+    end do
+end function real_matrix_add
+
+pure function complex_matrix_add(matrix1, matrix2) result(out_matrix)
+    complex, dimension(:, :), intent(in) :: matrix1
+    complex, dimension(:, :), intent(in) :: matrix2
+    complex, dimension(size(matrix1, 1), size(matrix1, 2)) :: out_matrix
+
+    integer :: i
+    integer :: j
+
+    if (all(shape(matrix1) /= shape(matrix2))) error stop "Dimension mismatch between input matrices."
+
+    do i = 1, size(matrix1, 1)
+        do j = 1, size(matrix1, 2)
+            out_matrix(i, j) = matrix1(i, j) + matrix2(i, j)
+        end do
+    end do
+end function complex_matrix_add
+
+end module linalg_add
