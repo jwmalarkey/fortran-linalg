@@ -45,7 +45,7 @@ pure function real_matrix_subtract(matrix1, matrix2) result(out_matrix)
     integer :: i
     integer :: j
 
-    if (all(shape(matrix1) /= shape(matrix2))) error stop "Dimension mismatch between input matrices."
+    if (any(shape(matrix1) /= shape(matrix2))) error stop "Dimension mismatch between input matrices."
 
     do i = 1, size(matrix1, 1)
         do j = 1, size(matrix1, 2)
@@ -62,7 +62,7 @@ pure function complex_matrix_subtract(matrix1, matrix2) result(out_matrix)
     integer :: i
     integer :: j
 
-    if (all(shape(matrix1) /= shape(matrix2))) error stop "Dimension mismatch between input matrices."
+    if (any(shape(matrix1) /= shape(matrix2))) error stop "Dimension mismatch between input matrices."
 
     do i = 1, size(matrix1, 1)
         do j = 1, size(matrix1, 2)
