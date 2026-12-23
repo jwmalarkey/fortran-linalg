@@ -1,5 +1,8 @@
 module linalg_dot
     implicit none
+    private
+
+    public :: dot
 
     interface dot
         module procedure real_vector_dot

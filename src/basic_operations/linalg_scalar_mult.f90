@@ -1,5 +1,8 @@
 module linalg_scalar_mult
     implicit none
+    private
+
+    public :: scalar_mult
 
     interface scalar_mult
         module procedure real_vector_scalar_multiply

@@ -1,5 +1,8 @@
 module linalg_identity
     implicit none
+    private
+
+    public :: identity_matrix
 contains
 
 pure function identity_matrix(dim) result(matrix)

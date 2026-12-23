@@ -1,5 +1,8 @@
 module linalg_norm
     implicit none
+    private
+
+    public :: norm
 
     interface norm
         module procedure real_vector_norm

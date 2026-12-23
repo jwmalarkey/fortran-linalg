@@ -4,6 +4,9 @@ module linalg_normalize
     use linalg_scalar_mult
     use linalg_zero
     implicit none
+    private
+
+    public :: normalize
 
     interface normalize
         module procedure real_vector_normalize

@@ -1,5 +1,8 @@
 module linalg_subtract
     implicit none
+    private
+
+    public :: subtract
 
     interface subtract
         module procedure real_vector_subtract

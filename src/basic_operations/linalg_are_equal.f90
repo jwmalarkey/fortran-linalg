@@ -1,10 +1,13 @@
 module linalg_are_equal
     implicit none
+    private
+
+    public :: are_equal
 
     interface are_equal
         module procedure real_vector_are_equal
         module procedure complex_vector_are_equal
-            module procedure real_matrix_are_equal
+        module procedure real_matrix_are_equal
         module procedure complex_matrix_are_equal
     end interface are_equal
 contains

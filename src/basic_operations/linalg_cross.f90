@@ -1,5 +1,8 @@
 module linalg_cross
     implicit none
+    private
+
+    public :: cross
 
     interface cross
         module procedure real_vector_cross

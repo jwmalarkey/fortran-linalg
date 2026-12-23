@@ -1,5 +1,11 @@
 module linalg_zero
     implicit none
+    private
+
+    public :: zero_vector
+    public :: complex_zero_vector
+    public :: zero_matrix
+    public :: complex_zero_matrix
 
     interface zero_matrix
         module procedure zero_matrix
