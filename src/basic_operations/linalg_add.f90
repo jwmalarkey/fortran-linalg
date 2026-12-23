@@ -1,6 +1,9 @@
 module linalg_add
     implicit none
+    private
 
+    public :: add
+    
     interface add
         module procedure real_vector_add
         module procedure complex_vector_add
