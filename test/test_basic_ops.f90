@@ -278,6 +278,7 @@ program test_basic_ops
     implicit none
 
     call test_add()
+    call test_are_equal()
     call test_subtract()
 
 end program test_basic_ops
