@@ -44,7 +44,7 @@ subroutine test_add()
 
     c_vector1 = [(17.38, 59.74), (30.51, 35.87), (79.41, 65.85), (64.14, 30.94)]
     c_vector2 = [(97.22, 51.51), (42.83, 64.6), (10.89, 44.22), (80.75, 34.0)]
-    if (.not. approx_equal(add(r_vector1, r_vector2), add(r_vector2, r_vector1))) error stop "Test failed: add: commutative property (complex vectors)."
+    if (.not. approx_equal(add(c_vector1, c_vector2), add(c_vector2, c_vector1))) error stop "Test failed: add: commutative property (complex vectors)."
 
     r_matrix1 = reshape([37.78, -95.2, -25.11, 79.58, 33.01, 83.07], [2, 3])
     r_matrix2 = reshape([37.6, -84.04, 29.56, -1.53, -25.83, 15.33], [2, 3])
