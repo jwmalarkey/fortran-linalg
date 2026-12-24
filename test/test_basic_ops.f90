@@ -169,6 +169,14 @@ pure subroutine test_dot()
 end subroutine test_dot
 
 pure subroutine test_identity()
+    real, dimension(:,:), allocatable :: matrix
+
+    matrix = reshape([1, 0, 0, 1], [2, 2])
+    if (.not. are_equal(identity_matrix(2), matrix)) error stop "Test failed: test_identity: 2x2."
+    matrix = reshape([1, 0, 0, 0, 1, 0, 0, 0, 1], [3, 3])
+    if (.not. are_equal(identity_matrix(3), matrix)) error stop "Test failed: test_identity: 3x3."
+    matrix = reshape([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1], [4, 4])
+    if (.not. are_equal(identity_matrix(4), matrix)) error stop "Test failed: test_identity: 4x4."
 end subroutine test_identity
 
 pure subroutine test_matmul()
@@ -268,8 +276,29 @@ end subroutine test_subtract
 pure subroutine test_transpose()
 end subroutine test_transpose
 
-pure subroutine test_zero_vector()
-end subroutine test_zero_vector
+pure subroutine test_zero()
+    real, dimension(:), allocatable :: r_vector
+    real, dimension(:,:), allocatable :: r_matrix
+    complex, dimension(:), allocatable :: c_vector
+    complex, dimension(:,:), allocatable :: c_matrix
+
+    r_vector = [0, 0]
+    if (.not. are_equal(zero_vector(2), r_vector)) error stop "Test failed: zero: small real vector."
+    c_vector = [(0, 0), (0, 0)]
+    if (.not. are_equal(complex_zero_vector(2), c_vector)) error stop "Test failed: zero: small complex vector."
+    r_vector = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    if (.not. are_equal(zero_vector(16), r_vector)) error stop "Test failed: zero: large real vector."
+    r_matrix = reshape([0, 0, 0, 0], [2, 2])
+    if (.not. are_equal(zero_matrix(2), r_matrix)) error stop "Test failed: zero: small real matrix."
+    c_matrix = reshape([(0, 0), (0, 0), (0, 0), (0, 0)], [2, 2])
+    if (.not. are_equal(zero_matrix(2), r_matrix)) error stop "Test failed: zero: small complex matrix."
+    r_matrix = reshape([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [3, 5])
+    if (.not. are_equal(zero_matrix(3, 5), r_matrix)) error stop "Test failed: zero: nonsquare real matrix."
+    c_matrix = reshape([(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0)], [5, 3])
+    if (.not. are_equal(complex_zero_matrix(5, 3), c_matrix)) error stop "Test failed: zero: nonsquare complex matrix."
+    r_matrix = reshape([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [8, 8])
+    if (.not. are_equal(zero_matrix(8), r_matrix)) error stop "Test failed: zero: large real matrix."
+end subroutine test_zero
 
 end module test_basic_ops_m
 
@@ -279,6 +308,8 @@ program test_basic_ops
 
     call test_add()
     call test_are_equal()
+    call test_identity()
     call test_subtract()
+    call test_zero()
 
 end program test_basic_ops
