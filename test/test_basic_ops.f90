@@ -145,10 +145,17 @@ end subroutine test_scalar_multiply
 pure subroutine test_subtract()
     real, dimension(:), allocatable :: r_vector1
     real, dimension(:), allocatable :: r_vector2
+    real, dimension(:), allocatable :: r_vector3
     real, dimension(:,:), allocatable :: r_matrix1
     real, dimension(:,:), allocatable :: r_matrix2
-    real, dimension(:), allocatable :: r_vector3
     real, dimension(:,:), allocatable :: r_matrix3
+
+    complex, dimension(:), allocatable :: c_vector1
+    complex, dimension(:), allocatable :: c_vector2
+    complex, dimension(:), allocatable :: c_vector3
+    complex, dimension(:,:), allocatable :: c_matrix1
+    complex, dimension(:,:), allocatable :: c_matrix2
+    complex, dimension(:,:), allocatable :: c_matrix3
 
     r_vector1 = [4.0, 5.0, 6.0]
     r_vector2 = [1.0, 2.0, 3.0]
@@ -162,31 +169,59 @@ pure subroutine test_subtract()
 
     r_vector1 = [37.78, -95.2, -25.11, 79.58, 33.01]
     r_vector2 = [37.6, -84.04, 29.56, -1.53, -25.83]
-    if (.not. approx_equal(subtract(r_vector1, r_vector2), -1 * subtract(r_vector2, r_vector1))) error stop "Test failed: subtract: anticommutative property (vectors)."
+    if (.not. approx_equal(subtract(r_vector1, r_vector2), -1 * subtract(r_vector2, r_vector1))) error stop "Test failed: subtract: anticommutative property (real vectors)."
+
+    c_vector1 = [(17.38, 59.74), (30.51, 35.87), (79.41, 65.85), (64.14, 30.94)]
+    c_vector2 = [(97.22, 51.51), (42.83, 64.6), (10.89, 44.22), (80.75, 34.0)]
+    if (.not. approx_equal(subtract(c_vector1, c_vector2), -1 * subtract(c_vector2, c_vector1))) error stop "Test failed: subtract: anticommutative property (complex vectors)."
 
     r_matrix1 = reshape([37.78, -95.2, -25.11, 79.58, 33.01, 83.07], [2, 3])
     r_matrix2 = reshape([37.6, -84.04, 29.56, -1.53, -25.83, 15.33], [2, 3])
-    if (.not. approx_equal(subtract(r_matrix1, r_matrix2), -1 * subtract(r_matrix2, r_matrix1))) error stop "Test failed: subtract: anticommutative property (matrices)."
+    if (.not. approx_equal(subtract(r_matrix1, r_matrix2), -1 * subtract(r_matrix2, r_matrix1))) error stop "Test failed: subtract: anticommutative property (real matrices)."
+
+    c_matrix1 = reshape([(17.38, 59.74), (30.51, 35.87), (79.41, 65.85), (64.14, 30.94)], [2, 2])
+    c_matrix2 = reshape([(97.22, 51.51), (42.83, 64.6), (10.89, 44.22), (80.75, 34.0)], [2, 2])
+    if (.not. approx_equal(subtract(c_matrix1, c_matrix2), -1 * subtract(c_matrix2, c_matrix1))) error stop "Test failed: subtract: anticommutative property (complex matrices)."
 
     r_vector1 = [48.91, 26.73, -88.05, 6.26]
     r_vector2 = zero_vector(4)
     r_vector3 = r_vector1
-    if (.not. approx_equal(subtract(r_vector1, r_vector2), r_vector3)) error stop "Test failed: subtract: additive identity (vectors)."
+    if (.not. approx_equal(subtract(r_vector1, r_vector2), r_vector3)) error stop "Test failed: subtract: additive identity (real vectors)."
+
+    c_vector1 = [(69.6, 21.76), (93.81, 0.09), (42.55, 27.33), (49.03, 58.18)]
+    c_vector2 = complex_zero_vector(4)
+    c_vector3 = c_vector1
+    if (.not. approx_equal(subtract(c_vector1, c_vector2), c_vector3)) error stop "Test failed: subtract: additive identity (complex vectors)."
 
     r_matrix1 = reshape([48.91, 26.73, -88.05, 6.26], [2, 2])
     r_matrix2 = zero_matrix(2)
     r_matrix3 = r_matrix1
-    if (.not. approx_equal(subtract(r_matrix1, r_matrix2), r_matrix3)) error stop "Test failed: subtract: additive identity (matrices)."
+    if (.not. approx_equal(subtract(r_matrix1, r_matrix2), r_matrix3)) error stop "Test failed: subtract: additive identity (real matrices)."
+
+    c_matrix1 = reshape([(69.6, 21.76), (93.81, 0.09), (42.55, 27.33), (49.03, 58.18)], [2, 2])
+    c_matrix2 = zero_matrix(2)
+    c_matrix3 = c_matrix1
+    if (.not. approx_equal(subtract(c_matrix1, c_matrix2), c_matrix3)) error stop "Test failed: subtract: additive identity (complex matrices)."
 
     r_vector1 = [59.19, 92.05, 91.22, 3.48, 89.43, 74.04]
     r_vector2 = [59.19, 92.05, 91.22, 3.48, 89.43, 74.04]
     r_vector3 = zero_vector(6)
-    if (.not. approx_equal(subtract(r_vector1, r_vector2), r_vector3)) error stop "Test failed: subtract: additive inverse (vectors)."
+    if (.not. approx_equal(subtract(r_vector1, r_vector2), r_vector3)) error stop "Test failed: subtract: additive inverse (real vectors)."
+
+    c_vector1 = [(49.74, 96.76), (33.95, 90.38), (24.64, 33.91), (52.34, 68.69), (81.44, 77.38), (18.57, 3.07)]
+    c_vector2 = [(49.74, 96.76), (33.95, 90.38), (24.64, 33.91), (52.34, 68.69), (81.44, 77.38), (18.57, 3.07)]
+    c_vector3 = complex_zero_vector(6)
+    if (.not. approx_equal(subtract(c_vector1, c_vector2), c_vector3)) error stop "Test failed: subtract: additive inverse (complex vectors)."
 
     r_matrix1 = reshape([59.19, 92.05, 91.22, 3.48, 89.43, 74.04], [3, 2])
     r_matrix2 = reshape([59.19, 92.05, 91.22, 3.48, 89.43, 74.04], [3, 2])
     r_matrix3 = zero_matrix(3, 2)
-    if (.not. approx_equal(subtract(r_matrix1, r_matrix2), r_matrix3)) error stop "Test failed: subtract: additive inverse (matrices)."
+    if (.not. approx_equal(subtract(r_matrix1, r_matrix2), r_matrix3)) error stop "Test failed: subtract: additive inverse (real matrices)."
+
+    c_matrix1 = reshape([(49.74, 96.76), (33.95, 90.38), (24.64, 33.91), (52.34, 68.69), (81.44, 77.38), (18.57, 3.07)], [3, 2])
+    c_matrix2 = reshape([(49.74, 96.76), (33.95, 90.38), (24.64, 33.91), (52.34, 68.69), (81.44, 77.38), (18.57, 3.07)], [3, 2])
+    c_matrix3 = complex_zero_matrix(3, 2)
+    if (.not. approx_equal(subtract(c_matrix1, c_matrix2), c_matrix3)) error stop "Test failed: subtract: additive inverse (complex matrices)."
 end subroutine test_subtract
 
 pure subroutine test_transpose()
