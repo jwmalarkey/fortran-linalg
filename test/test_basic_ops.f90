@@ -116,6 +116,47 @@ subroutine test_add()
 end subroutine test_add
 
 pure subroutine test_are_equal()
+    real, dimension(:), allocatable :: r_vector1
+    real, dimension(:), allocatable :: r_vector2
+    real, dimension(:,:), allocatable :: r_matrix1
+    real, dimension(:,:), allocatable :: r_matrix2
+
+    complex, dimension(:), allocatable :: c_vector1
+    complex, dimension(:), allocatable :: c_vector2
+    complex, dimension(:,:), allocatable :: c_matrix1
+    complex, dimension(:,:), allocatable :: c_matrix2
+
+    r_vector1 = zero_vector(5)
+    r_vector2 = zero_vector(5)
+    if (.not. are_equal(r_vector1, r_vector2)) error stop "Test failed: are_equal: zero vectors."
+
+    r_matrix1 = zero_matrix(5)
+    r_matrix2 = zero_matrix(5)
+    if (.not. are_equal(r_matrix1, r_matrix2)) error stop "Test failed: are_equal: zero matrices."
+    
+    c_vector1 = complex_zero_vector(5)
+    c_vector2 = complex_zero_vector(5)
+    if (.not. are_equal(c_vector1, c_vector2)) error stop "Test failed: are_equal: complex zero vectors."
+
+    c_matrix1 = complex_zero_matrix(5)
+    c_matrix2 = complex_zero_matrix(5)
+    if (.not. are_equal(c_matrix1, c_matrix2)) error stop "Test failed: are_equal: complex zero matrices."
+
+    r_vector1 = [1, -2, -3, 4]
+    r_vector2 = [1, -2, -3, 4]
+    if (.not. are_equal(r_vector1, r_vector2)) error stop "Test failed: are_equal: small vectors."
+
+    c_vector1 = [(1, 1), (-1, 4), (2, -3), (-1, 0)]
+    c_vector2 = [(1, 1), (-1, 4), (2, -3), (-1, 0)]
+    if (.not. are_equal(c_vector1, c_vector2)) error stop "Test failed: are_equal: small complex vectors."
+
+    r_matrix1 = reshape([1, -2, -3, 4], [2, 2])
+    r_matrix2 = reshape([1, -2, -3, 4], [2, 2])
+    if (.not. are_equal(r_matrix1, r_matrix2)) error stop "Test failed: are_equal: small matrices."
+
+    c_matrix1 = reshape([(1, 1), (-1, 4), (2, -3), (-1, 0)], [2, 2])
+    c_matrix2 = reshape([(1, 1), (-1, 4), (2, -3), (-1, 0)], [2, 2])
+    if (.not. are_equal(c_matrix1, c_matrix2)) error stop "Test failed: are_equal: small complex matrices."
 end subroutine test_are_equal
 
 pure subroutine test_angle_between()
