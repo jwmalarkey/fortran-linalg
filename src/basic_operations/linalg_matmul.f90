@@ -52,13 +52,16 @@ pure function real_matrix_matrix_multiply(matrix1, matrix2) result(out_matrix)
     real, dimension(:,:), intent(in) :: matrix2
     real, dimension(size(matrix1, 1), size(matrix2, 2)) :: out_matrix
 
+    ! Column count represents row length, and vice versa
     real, dimension(size(matrix1, 2)) :: row_vector
     real, dimension(size(matrix2, 1)) :: column_vector
 
-    integer :: i
-    integer :: j
+    integer :: i ! ROW index
+    integer :: j ! COLUMN index
 
-    if (size(matrix2, 1) /= size(matrix1, 2)) error stop "Dimension mismatch between input matrices."
+    ! If the size of these derived vectors (representing rows and columns of the two matrices)
+    ! do not match, then the matrices are incompatable.
+    if (size(row_vector) /= size(column_vector)) error stop "Dimension mismatch between input matrices."
 
     do i = 1, size(matrix1, 1)
         do j = 1, size(matrix2, 2)
